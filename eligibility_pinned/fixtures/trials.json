@@ -1,0 +1,47 @@
+{
+  "note": "Illustrative trials written for this demo. They are not real studies and are not quoted from any registry.",
+  "trials": [
+    {
+      "id": "DEMO-LUNG-1",
+      "title": "Illustrative: EGFR-targeted therapy in advanced non-small cell lung cancer",
+      "inclusion": [
+        "Adults aged 18 years or older.",
+        "Histologically confirmed stage IV non-small cell lung cancer.",
+        "Documented EGFR sensitizing mutation.",
+        "ECOG performance status of 0 or 1.",
+        "Creatinine clearance of at least 50 mL/min.",
+        "Signed informed consent."
+      ],
+      "exclusion": [
+        "Active, untreated brain metastases.",
+        "More than 2 prior lines of systemic therapy."
+      ]
+    },
+    {
+      "id": "DEMO-BREAST-1",
+      "title": "Illustrative: HER2-directed therapy in HER2-positive breast cancer",
+      "inclusion": [
+        "Age 18 to 75 years.",
+        "HER2-positive breast cancer, stage II to IV.",
+        "ECOG 0-2.",
+        "Absolute neutrophil count of 1.5 x 10^9/L or higher."
+      ],
+      "exclusion": [
+        "More than 3 prior lines of therapy for metastatic disease.",
+        "Known hypersensitivity to the study drug."
+      ]
+    },
+    {
+      "id": "DEMO-PHASE1-1",
+      "title": "Illustrative: first-in-human study in advanced solid tumors",
+      "inclusion": [
+        "Advanced solid tumor with no standard therapy available.",
+        "ECOG performance status 0 or 1.",
+        "Age 18 years or older."
+      ],
+      "exclusion": [
+        "Active brain metastases."
+      ]
+    }
+  ]
+}

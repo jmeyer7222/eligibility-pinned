@@ -1,0 +1,31 @@
+{
+  "note": "Hand-written stand-ins for model responses, so the demo and tests run offline and deterministically. They include deliberate mistakes of the kinds models make, to show the admission step catching them. They are not outputs of any real model run.",
+  "responses": {
+    "DEMO-LUNG-1": {"criteria": [
+      {"kind": "inclusion", "field": "age", "op": ">=", "value": 18, "cites": ["I1"]},
+      {"kind": "inclusion", "field": "diagnosis", "op": "==", "value": "nsclc", "cites": ["I2"]},
+      {"kind": "inclusion", "field": "stage", "op": ">=", "value": 4, "cites": ["I2"]},
+      {"kind": "inclusion", "field": "egfr_mutation", "op": "==", "value": "positive", "cites": ["I3"]},
+      {"kind": "inclusion", "field": "ecog", "op": "<=", "value": 1, "cites": ["I4"]},
+      {"kind": "inclusion", "field": "crcl", "op": ">=", "value": 60, "cites": ["I5"]},
+      {"kind": "exclusion", "field": "brain_mets", "op": "==", "value": true, "cites": ["E1"]},
+      {"kind": "exclusion", "field": "prior_lines", "op": ">", "value": 2, "cites": ["I1"]},
+      {"kind": "exclusion", "field": "pregnancy", "op": "==", "value": true, "cites": ["E1"]}
+    ]},
+    "DEMO-BREAST-1": {"criteria": [
+      {"kind": "inclusion", "field": "age", "op": ">=", "value": 18, "cites": ["I1"]},
+      {"kind": "inclusion", "field": "age", "op": "<=", "value": 75, "cites": ["I1"]},
+      {"kind": "inclusion", "field": "diagnosis", "op": "==", "value": "breast", "cites": ["I2"]},
+      {"kind": "inclusion", "field": "her2", "op": "==", "value": "positive", "cites": ["I2"]},
+      {"kind": "inclusion", "field": "stage", "op": ">=", "value": 2, "cites": ["I2"]},
+      {"kind": "inclusion", "field": "ecog", "op": "<=", "value": 2, "cites": ["I3"]},
+      {"kind": "inclusion", "field": "anc", "op": ">=", "value": 1.0, "cites": ["I4"]},
+      {"kind": "exclusion", "field": "prior_lines", "op": ">", "value": 3, "cites": ["E9"]}
+    ]},
+    "DEMO-PHASE1-1": {"criteria": [
+      {"kind": "inclusion", "field": "ecog", "op": "<=", "value": 1, "cites": ["I2"]},
+      {"kind": "inclusion", "field": "age", "op": ">=", "value": 18, "cites": ["I3"]},
+      {"kind": "exclusion", "field": "brain_mets", "op": "==", "value": true, "cites": ["E1"]}
+    ]}
+  }
+}
