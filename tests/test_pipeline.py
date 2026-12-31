@@ -118,3 +118,32 @@ def test_live_path_with_any_model_callable():
     assert "[I3] Age 18 years or older." in seen["prompt"] and "ecog (number" in seen["prompt"]
     assert [c.field for c in ext.criteria] == ["age"]
     assert build_prompt(TRIALS["DEMO-PHASE1-1"]) == seen["prompt"]
+
+
+def test_ctgov_split_handles_numbered_paragraph_and_inline_headers():
+    from eligibility_pinned.ctgov import split_criteria
+
+    numbered = "Inclusion Criteria:\n\n1. Age >= 18\n2. ECOG 0-1,\n   or 2 with approval\n\nExclusion Criteria:\n\n* Active brain metastases"
+    inc, exc = split_criteria(numbered)
+    assert inc == ["Age >= 18", "ECOG 0-1, or 2 with approval"]
+    assert exc == ["Active brain metastases"]
+
+    inline = "Inclusion Criteria Female, aged 18 or older.\n\nKi-67 \\<20%.\n\nExclusion Criteria\n\nPrior therapy."
+    inc, exc = split_criteria(inline)
+    assert inc == ["Female, aged 18 or older.", "Ki-67 <20%."]
+    assert exc == ["Prior therapy."]
+
+
+def test_ctgov_snapshot_loads_as_trials():
+    import json
+    from importlib import resources
+
+    from eligibility_pinned.extract import Trial
+
+    data = json.loads(
+        resources.files("eligibility_pinned").joinpath("fixtures", "ctgov_trials.json").read_text("utf-8")
+    )
+    trials = [Trial.from_dict(t) for t in data["trials"]]
+    assert len(trials) >= 50
+    assert all(t.trial_id.startswith("NCT") and t.inclusion for t in trials)
+    assert all(t.source == f"https://clinicaltrials.gov/study/{t.trial_id}" for t in trials)

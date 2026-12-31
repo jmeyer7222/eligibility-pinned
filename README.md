@@ -8,8 +8,10 @@ pip install git+https://github.com/jmeyer7222/eligibility-pinned
 python -m eligibility_pinned --demo      # offline, deterministic, about a second
 ```
 
-> Not for clinical use. The trials are illustrative, the patients are synthetic, and
-> the demo's model responses are hand-written stand-ins (see [Honest about the demo](#honest-about-the-demo)).
+> Not for clinical use. The offline demo's trials are illustrative and its model responses
+> are hand-written stand-ins; the patients are always synthetic. A snapshot of 60 real
+> recruiting trials from ClinicalTrials.gov is included for live runs (see
+> [Honest about the demo](#honest-about-the-demo)).
 
 ## The idea in three steps
 
@@ -72,7 +74,17 @@ other half is noticing whose records are making them invisible.
 pip install "eligibility-pinned[live]"
 export ANTHROPIC_API_KEY=...
 python -m eligibility_pinned --demo --live
+
+# real recruiting oncology trials (ClinicalTrials.gov snapshot, 2026-12-31)
+python -m eligibility_pinned --demo --live --trials ctgov --limit 5
 ```
+
+The snapshot covers 60 recruiting trials: EGFR-mutant lung cancer, HER2 breast cancer,
+and phase 1 advanced solid tumors. `eligibility_pinned/ctgov.py` fetches a fresh set
+(`python -m eligibility_pinned.ctgov "<condition>"`) and splits each free-text
+eligibility block into numbered inclusion and exclusion sentences for citation.
+Expect most sentences in real trials to come back *not captured*: the 10-field
+vocabulary is deliberately small, and that report is the honest one.
 
 `extract(trial, llm)` takes any `prompt -> text` callable (adapters in
 [`evidence-pinned`](https://github.com/jmeyer7222/evidence-pinned)). The admission step
@@ -80,7 +92,9 @@ is plain Python with no model in it, so it's reproducible and auditable.
 
 ## Honest about the demo
 
-- **The trials are illustrative.** Written for this demo, not quoted from a registry.
+- **The offline demo's trials are illustrative.** Written for this demo, not quoted from a
+  registry. The `ctgov` snapshot is real registry text, unedited apart from sentence
+  splitting; trials change, so check the live record before relying on one.
 - **The model responses in `fixtures/recorded_responses.json` are hand-written.** They
   stand in for model output so the demo and tests run offline. They contain deliberate
   mistakes of the kinds models make. They are not a measurement of any model.
@@ -96,6 +110,7 @@ is plain Python with no model in it, so it's reproducible and auditable.
 ```
 eligibility_pinned/
   vocab.py    # fields and operators a criterion may use
+  ctgov.py    # fetch real trials from ClinicalTrials.gov, split criteria into sentences
   extract.py  # prompt, and the admission step (citations, sections, grounding)
   match.py    # per-patient decisions with record-row evidence
   cohort.py   # synthetic cohort with planted missingness

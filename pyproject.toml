@@ -1,6 +1,6 @@
 [project]
 name = "eligibility-pinned"
-version = "0.1.0"
+version = "0.2.0"
 description = "Clinical-trial pre-screening where a model drafts criteria that must cite the trial text, code decides each patient from their record, and missing data is never read as eligible."
 readme = "README.md"
 requires-python = ">=3.10"

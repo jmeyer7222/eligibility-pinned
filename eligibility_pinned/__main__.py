@@ -2,6 +2,7 @@
 
     python -m eligibility_pinned --demo           # hand-written stand-in model responses
     python -m eligibility_pinned --demo --live    # ask Claude (needs ANTHROPIC_API_KEY + evidence-pinned[anthropic])
+    python -m eligibility_pinned --demo --live --trials ctgov --limit 5   # real ClinicalTrials.gov trials
 
 Prints: what the admission step kept and dropped per trial, pre-screen outcomes by
 setting, and the monitor-gates equity evidence.
@@ -32,9 +33,21 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--demo", action="store_true", required=True)
     ap.add_argument("--live", action="store_true", help="call a real model instead of the stand-in responses")
+    ap.add_argument(
+        "--trials",
+        choices=("illustrative", "ctgov"),
+        default="illustrative",
+        help="illustrative fixture trials, or the ClinicalTrials.gov snapshot (needs --live)",
+    )
+    ap.add_argument("--limit", type=int, default=0, help="use only the first N trials")
     args = ap.parse_args(argv)
 
-    trials = [Trial.from_dict(t) for t in _fixture("trials.json")["trials"]]
+    if args.trials == "ctgov" and not args.live:
+        ap.error("--trials ctgov has no recorded responses; add --live")
+    name = "trials.json" if args.trials == "illustrative" else "ctgov_trials.json"
+    trials = [Trial.from_dict(t) for t in _fixture(name)["trials"]]
+    if args.limit:
+        trials = trials[: args.limit]
     if args.live:
         from evidence_pinned.adapters import anthropic_llm  # optional dependency
 
